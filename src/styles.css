@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+  color: #f3f4f6;
+  background: transparent;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 310px; min-height: 100%; margin: 0; }
+body { background: transparent; }
+button { color: inherit; font: inherit; }
+
+.widget-shell {
+  margin: 10px;
+  padding: 14px 15px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 17px;
+  background: rgba(19, 21, 26, .91);
+  box-shadow: 0 16px 48px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.topbar, .brand, .toolbar, .usage-heading, .footer { display: flex; align-items: center; }
+.topbar { min-height: 25px; justify-content: space-between; margin-bottom: 13px; }
+.brand { gap: 8px; color: #e6e8ed; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.brand-mark { display: grid; width: 23px; height: 23px; place-items: center; color: #8de5c3; border: 1px solid rgba(141,229,195,.18); border-radius: 7px; background: rgba(141,229,195,.1); }
+.live-dot, .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #68d6a8; box-shadow: 0 0 8px rgba(104,214,168,.55); }
+.live-dot { margin-left: -3px; }
+.toolbar { gap: 3px; }
+.icon-button, .more-button { display: grid; width: 25px; height: 25px; padding: 0; place-items: center; color: #858b96; border: 0; border-radius: 7px; background: transparent; cursor: pointer; transition: background .16s, color .16s; }
+.icon-button:hover, .more-button:hover, .icon-button.selected { color: #e7e9ed; background: rgba(255,255,255,.09); }
+.close-button { margin-left: 2px; color: #b5bbc5; }
+.usage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.usage-card { min-width: 0; padding: 12px 12px 10px; border: 1px solid rgba(255,255,255,.075); border-radius: 12px; background: rgba(255,255,255,.035); }
+.usage-heading { justify-content: space-between; gap: 5px; }
+.usage-name { color: #e9ebef; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+.usage-period { overflow: hidden; color: #858b96; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.usage-number { margin-top: 9px; color: #8de5c3; font-family: 'DM Mono', monospace; font-size: 31px; font-weight: 500; line-height: 1; letter-spacing: -.07em; }
+.usage-number span { margin-left: 2px; font-size: 17px; letter-spacing: -.03em; }
+.violet .usage-number { color: #b5a4ff; }
+.usage-caption { margin-top: 4px; color: #9b9faa; font-size: 9px; }
+.meter { height: 3px; margin-top: 11px; overflow: hidden; border-radius: 5px; background: rgba(255,255,255,.08); }
+.meter span { display: block; height: 100%; border-radius: inherit; background: #75dcb5; }
+.violet .meter span { background: #a795ff; }
+.reset-time { margin-top: 7px; color: #7e8490; font-size: 8px; white-space: nowrap; }
+.footer { min-height: 22px; justify-content: space-between; margin-top: 8px; color: #777d88; font-size: 9px; }
+.footer > span { display: flex; align-items: center; gap: 6px; }
+.status-dot { width: 5px; height: 5px; }
+.more-button { width: 22px; height: 22px; }
+.spinning svg { animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Compact circles serve as a visual prototype. Native window resizing is separate. */
+.widget-shell.circle { width: fit-content; margin: 8px auto; padding: 13px 13px 9px; border-radius: 20px; }
+.usage-grid.circle { grid-template-columns: repeat(2, 114px); gap: 7px; }
+.usage-card-circle { display: flex; min-height: 114px; padding: 11px 8px; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; text-align: center; }
+.usage-card-circle .usage-heading { flex-direction: column; gap: 2px; }
+.usage-card-circle .usage-number { margin-top: 6px; font-size: 27px; }
+.usage-card-circle .usage-caption { margin-top: 1px; }
+.usage-card-circle .meter { width: 70%; margin-top: 7px; }
+.usage-card-circle .reset-time { max-width: 100%; margin-top: 5px; font-size: 7px; }
+.widget-shell.circle .topbar { margin-bottom: 10px; }
+.widget-shell.circle .footer { margin-top: 5px; }
+
+@media (max-width: 360px) {
+  .widget-shell { margin: 6px; padding: 11px 10px 8px; }
+  .usage-card { padding: 10px 8px 8px; }
+  .usage-grid.circle { grid-template-columns: repeat(2, 100px); }
+  .usage-card-circle { min-height: 100px; }
+}
