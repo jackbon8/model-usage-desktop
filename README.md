@@ -2,15 +2,16 @@
 
 A cross-platform desktop widget for keeping AI model usage visible at a glance. Built with Tauri 2, React, TypeScript, Vite, and Rust.
 
-> 当前为可运行的 UI 骨架：用量数据使用示例值。真实平台数据源、系统托盘/任务栏集成和自动更新将在后续迭代接入。
+## Current functionality
 
-## Features in this scaffold
+- Reads existing Claude Code or Codex CLI OAuth login locally (no login flow or token refresh)
+- Queries the corresponding official usage endpoint directly from the Rust backend
+- Displays available percentages for the 5-hour (H5) and weekly (W1) windows when provided by the service
+- Refreshes automatically every five minutes and supports manual refresh
+- Transparent, always-on-top Tauri window with rectangle/circle presentation modes
+- Tokens stay in local credential files and are never sent to this app's servers
 
-- Transparent, always-on-top Tauri desktop window
-- H5 and W1 usage cards with reset-time labels
-- Switch between rectangular and circular display modes
-- Compact floating-widget layout with a refresh control
-- Responsive React + TypeScript frontend
+> Usage numbers come from official service responses. A provider may omit a window or change its response; the app reports that instead of inventing quota values. This first version supports Claude Code and Codex subscription OAuth only.
 
 ## Requirements
 
@@ -31,28 +32,21 @@ Frontend-only preview:
 npm run dev
 ```
 
+The frontend-only preview cannot read local credentials and will show an explanatory message.
+
 ## Build
 
 ```bash
 npm run tauri build
 ```
 
-## Project structure
-
-```text
-src/                 React UI
-src-tauri/            Tauri and Rust application
-  capabilities/       Tauri v2 permissions
-  src/                Rust entry point
-```
-
 ## Roadmap
 
-- Add provider adapters for supported model-usage sources
-- Securely store credentials using the operating-system keychain
+- Add secure settings and refresh interval controls
+- Add more providers through their supported official usage interfaces
 - Add system-tray controls and launch-at-login preferences
 - Explore native taskbar/menu-bar usage display per operating system
-- Add settings, localization, and automated tests
+- Add automated tests and release builds
 
 ## License
 
